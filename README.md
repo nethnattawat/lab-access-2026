@@ -1,4 +1,4 @@
-# Lab Access 2026
+# Operational Insights 2026
 
 Broadband Access Network Engineering Department — an interactive dashboard of lab site-access requests and test-chamber bookings for 2026.
 
