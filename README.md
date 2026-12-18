@@ -18,7 +18,7 @@ Two tabs: **Site Access** and **Chamber Booking** (open the second directly with
 |---|---|
 | `index.html` | The dashboard (single page, no build step) |
 | `data.json` | Cleaned 2026 records: every request with at least one access day in 2026. Phone numbers removed, company names merged, work type inferred from the Reason field |
-| `chamber.json` | Chamber bookings 22 May – 25 Dec 2026 (emails removed, one test entry excluded) |
+| `chamber.json` | Scheduled and pending chamber bookings, 22 May – 25 Dec 2026 (emails removed) |
 | `scripts/prep_chamber.py` | Turns `Booking_export.csv` into `chamber.json` (`python3 scripts/prep_chamber.py Booking_export.csv chamber.json`) |
 | `scripts/prep.py` | Turns the raw `Site_Access_Record.csv` export into `data.json` (`python3 scripts/prep.py Site_Access_Record.csv data.json`) |
 

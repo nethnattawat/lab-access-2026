@@ -1,4 +1,4 @@
-"""Booking_export.csv -> chamber.json (no emails, test row removed)."""
+"""Booking_export.csv -> chamber.json: scheduled and pending bookings only, no emails."""
 import csv, json, re, sys
 M = {'wifi_chamber_candela': 'candela', 'wifi_chamber_althea': 'althea', 'longevity_chamber_a': 'longA',
      'longevity_chamber_b': 'longB', 'adapter_machine': 'adapter'}
@@ -13,6 +13,8 @@ def product(t):
 rows = []
 for r in csv.DictReader(open(sys.argv[1], encoding='utf-8-sig')):
     if r['rejection_reason'].strip() == 'T3 น่าเบื่อ':  # test entry
+        continue
+    if r['status'] not in ('scheduled', 'pending_approval'):  # cancelled / rejected are not shown
         continue
     rows.append({'m': M[r['machine_type']], 'v': V.get(r['vendor_company'], r['vendor_company']), 'j': product(r['job_title']),
                  'jt': r['job_title'].strip(), 'jn': r['job_number'], 's': r['start_time'], 'e': r['end_time'], 'st': ST[r['status']],
