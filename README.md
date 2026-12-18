@@ -9,7 +9,7 @@ Two tabs: **Site Access** and **Chamber Booking** (open the second directly with
 - Requests, person-days, people, vendors and approval rate
 - Monthly trend, vendors, work types, a daily heatmap of people on site, weekdays, visit length and frequent visitors
 - A left-hand filter panel (count by, status, month, vendor, work type) and click-to-filter on charts, vendor tags and person names
-- Chamber Booking: bookings, chamber-days, hours and utilization; monthly trend, a vendor × chamber heatmap, a daily calendar of chambers in use, and breakdowns by chamber, vendor and product
+- Chamber Booking: bookings, chamber-days, hours and utilization; monthly trend, a vendor × chamber heatmap, a daily calendar of chambers in use, and breakdowns by chamber, vendor and model (ONU model)
 - English / Thai and light / dark modes
 
 ## Files

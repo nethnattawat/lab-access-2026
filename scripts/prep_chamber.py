@@ -4,7 +4,7 @@ M = {'wifi_chamber_candela': 'candela', 'wifi_chamber_althea': 'althea', 'longev
      'longevity_chamber_b': 'longB', 'adapter_machine': 'adapter'}
 V = {'T3 Technology': 'T3', 'ZYXEL': 'Zyxel', 'ZTE': 'ZTE'}
 ST = {'scheduled': 'S', 'pending_approval': 'P', 'cancelled': 'C', 'rejected': 'R'}
-def product(t):
+def model(t):
     x = t.lower()
     for k, v in [('air 7', 'Air 7'), ('air 6', 'Air 6'), ('pe3102', 'PE3102-00'), ('f6605p', 'F6605P'), ('t7281', 'T7281'),
                  ('t723', 'T723'), ('t626pro', 'T626ProV2'), ('t625pro', 'T625Pro')]:
@@ -16,7 +16,7 @@ for r in csv.DictReader(open(sys.argv[1], encoding='utf-8-sig')):
         continue
     if r['status'] not in ('scheduled', 'pending_approval'):  # cancelled / rejected are not shown
         continue
-    rows.append({'m': M[r['machine_type']], 'v': V.get(r['vendor_company'], r['vendor_company']), 'j': product(r['job_title']),
+    rows.append({'m': M[r['machine_type']], 'v': V.get(r['vendor_company'], r['vendor_company']), 'j': model(r['job_title']),
                  'jt': r['job_title'].strip(), 'jn': r['job_number'], 's': r['start_time'], 'e': r['end_time'], 'st': ST[r['status']],
                  'rr': r['rejection_reason'].strip()})
 json.dump(rows, open(sys.argv[2], 'w'), ensure_ascii=False, separators=(',', ':'))

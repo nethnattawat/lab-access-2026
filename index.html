@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Operational Insights 2026</title>
-<meta name="claude:search" content="Operational Insights 2026 — two-tab dashboard for a broadband access network engineering lab: Site Access (lab visit requests by month, vendor, work type, daily people on site, frequent visitors) and Chamber Booking (test-chamber use by month, a vendor × chamber heatmap, daily calendar of chambers in use, by chamber, vendor and product). Left filter panel, click-to-filter charts, frosted-glass Apple-style look, English/Thai and light/dark.">
+<meta name="claude:search" content="Operational Insights 2026 — two-tab dashboard for a broadband access network engineering lab: Site Access (lab visit requests by month, vendor, work type, daily people on site, frequent visitors) and Chamber Booking (test-chamber use by month, a vendor × chamber heatmap, daily calendar of chambers in use, by chamber, vendor and model). Left filter panel, click-to-filter charts, frosted-glass Apple-style look, English/Thai and light/dark.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -17,7 +17,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 button:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:10px}
 .g{background:var(--gl);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);border:1px solid var(--bd);box-shadow:0 10px 40px var(--sh),inset 0 1px 0 var(--hi);border-radius:28px}
 .w{max-width:1480px;margin:0 auto;padding:0 20px}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto;overflow-y:hidden;padding:6px;margin:-6px}
 .rv{opacity:0;transform:translateY(28px) scale(.985);transition:opacity 1s var(--ez),transform 1s var(--ez)}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
@@ -217,12 +217,13 @@ button.hr:hover{background:var(--ln)}
 <style>
 .tabs{display:inline-flex;margin-top:22px}.tabs button{min-height:40px;padding:0 20px;font-size:14px}
 .sts.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
-.mx{display:grid;grid-template-columns:minmax(0,7.5em) repeat(5,minmax(0,1fr));gap:6px;min-width:560px}
+.mx{display:grid;grid-template-columns:minmax(0,7.5em) repeat(5,minmax(0,1fr));gap:6px}.mx .ls{display:none}
+@media(max-width:600px){.mx{grid-template-columns:minmax(0,4.2em) repeat(5,minmax(0,1fr));gap:4px}.mx .h{font-size:10.5px;line-height:1.2;padding:0 2px}.mx .lf{display:none}.mx .ls{display:inline}.mx .r{font-size:13px;padding:0 2px}.mx .c{min-height:48px;font-size:15px;border-radius:11px}}
 .mx .h{min-height:34px;font-size:12px;font-weight:600;color:var(--mut);text-align:center;border-radius:10px;transition:color .3s,background .3s}
 .mx .r{min-height:64px;font-size:15px;font-weight:600;text-align:left;padding:0 6px;border-radius:10px;transition:color .3s,background .3s}
 .mx .h:hover,.mx .r:hover{background:var(--ln)}.mx .h[aria-pressed=true],.mx .r[aria-pressed=true]{color:var(--ac)}
 .mx .c{min-height:64px;border-radius:14px;display:grid;place-items:center;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;background:var(--ln);transition:background .6s var(--ez),color .4s,opacity .4s,transform .2s,box-shadow .3s}
-.mx .c:hover{transform:scale(1.04)}.mx .c.dk{color:#fff}.mx .c.off{opacity:.35}.mx .c[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.mx .c:hover{transform:scale(1.03)}.mx .c.dk{color:#fff}.mx .c.off{opacity:.35}.mx .c[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
 .lay[hidden]{display:none}
 .hm.h2{grid-template-columns:repeat(33,minmax(0,1fr));min-width:480px}
 </style>
@@ -248,7 +249,7 @@ button.hr:hover{background:var(--ln)}
  <main>
   <section class="cd g rv"><h2><span data-t="trend"></span><small data-t="hintM"></small></h2><div class="vbs" id="cTr"></div>
    <div class="lg"><span><i style="background:var(--ac)"></i><span data-t="cdone"></span></span><span><i style="background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ac) 45%,transparent) 0 3px,color-mix(in srgb,var(--ac) 18%,transparent) 3px 6px)"></i><span data-t="sched"></span></span></div></section>
-  <section class="cd g rv"><h2><span data-t="vxm"></span><small data-t="hintC"></small></h2><div class="scroll"><div class="mx" id="cMx"></div></div></section>
+  <section class="cd g rv"><h2><span data-t="vxm"></span><small data-t="hintC"></small></h2><div class="mx" id="cMx"></div></section>
   <section class="cd g rv"><h2><span data-t="ccal"></span><small id="cCalMax"></small></h2>
    <div class="scroll"><div class="hm h2" id="chHm"></div></div>
    <div class="lg"><span data-t="less"></span><span class="hl5" id="cHmLg"></span><span data-t="more"></span><span style="margin-left:auto"><i style="background:repeating-linear-gradient(135deg,rgba(170,170,170,.7) 0 1.5px,transparent 1.5px 4px);background-color:var(--ln)"></i><span data-t="sched"></span></span></div></section>
@@ -271,7 +272,7 @@ const Y0=Date.UTC(2026,0,1),di=s=>Math.round((Date.parse(s+'T00:00:00Z')-Y0)/864
 const nw=new Date(),TD=nw.getFullYear()>2026?999:nw.getFullYear()<2026?-1:Math.round((Date.UTC(2026,nw.getMonth(),nw.getDate())-Y0)/864e5);
 const CK=['olt','onu','poc','meet','power','iot','other'];
 const T={
-en:{tabSite:'Site Access',tabCh:'Chamber Booking',mCd:'Chamber-days',mHr:'Hours',csS:'Scheduled',csP:'Pending',csC:'Cancelled',csR:'Rejected',chH:'Chamber',jbH:'Product',kBk:'Bookings',kCd:'Chamber-days',kHr:'Hours',kUt:'Utilization',vxm:'Vendor × chamber',ccal:'Chambers in use each day',cbm:'By chamber',cbj:'By product',cdone:'Used',
+en:{tabSite:'Site Access',tabCh:'Chamber Booking',mCd:'Chamber-days',mHr:'Hours',csS:'Scheduled',csP:'Pending',csC:'Cancelled',csR:'Rejected',chH:'Chamber',jbH:'Model',kBk:'Bookings',kCd:'Chamber-days',kHr:'Hours',kUt:'Utilization',vxm:'Vendor × chamber',ccal:'Chambers in use each day',cbm:'By chamber',cbj:'By Model',cdone:'Used',
 csum:(n,N)=>`Showing <b>${n}</b> of ${N} bookings`,cunit:{cd:'chamber-days',hr:'hours'},inuse:'chambers in use',hrsd:'hours booked',cmax:(n,m)=>m==='cd'?`Peak ${n} chambers/day`:`Peak ${n} h/day`,utl:p=>`${p}% utilization`,utd:'Booked chamber-days ÷ (chambers × days since 22 May)',
 cnotes:['Source: Booking_export.csv · file as of 18 Dec 2026','Bookings 22 May – 25 Dec 2026, incl. bookings ahead (striped)','Scheduled and pending bookings only · emails removed'],
 flt:'Filters',unitH:'Count by',stH:'Status',moH:'Month',coH:'Vendor',caH:'Work type',ppH:'Person',sum:(n,N)=>`Showing <b>${n}</b> of ${N} requests`,kReq:'Requests',kPd:'Person-days',kPpl:'People',kVen:'Vendors',kApr:'Approval rate',mReq:'Requests',mPd:'Person-days',sA:'Approved',sP:'Pending',sR:'Rejected',reset:'Reset',
@@ -283,7 +284,7 @@ cs:{olt:'OLT · IOP',onu:'ONU · CPE',poc:'POC · Demo',meet:'Meeting',power:'Ba
 one:(c,n,u)=>`<em>${c}</em> logged ${n} ${u} in 2026`,head:(c,p,u)=>`<em>${c}</em> took ${p}% of 2026 lab ${u}`,none:'No records match these filters',
 sub:(n)=>`1 Jan – 31 Dec 2026 · ${n} bookings still ahead · file as of 18 Dec 2026`,
 notes:['Source: Site_Access_Record.csv · file as of 18 Dec 2026','Every request with an access day in 2026, incl. bookings ahead (striped)','Phone numbers removed']},
-th:{tabSite:'Site Access',tabCh:'Chamber Booking',mCd:'เครื่อง-วัน',mHr:'ชั่วโมง',csS:'ยืนยันแล้ว',csP:'รออนุมัติ',csC:'ยกเลิก',csR:'ไม่อนุมัติ',chH:'เครื่อง',jbH:'สินค้า',kBk:'การจอง',kCd:'เครื่อง-วัน',kHr:'ชั่วโมง',kUt:'อัตราการใช้',vxm:'Vendor × เครื่อง',ccal:'จำนวนเครื่องที่ใช้รายวัน',cbm:'ตามเครื่อง',cbj:'ตามสินค้า',cdone:'ใช้แล้ว',
+th:{tabSite:'Site Access',tabCh:'Chamber Booking',mCd:'เครื่อง-วัน',mHr:'ชั่วโมง',csS:'ยืนยันแล้ว',csP:'รออนุมัติ',csC:'ยกเลิก',csR:'ไม่อนุมัติ',chH:'เครื่อง',jbH:'Model',kBk:'การจอง',kCd:'เครื่อง-วัน',kHr:'ชั่วโมง',kUt:'อัตราการใช้',vxm:'Vendor × เครื่อง',ccal:'จำนวนเครื่องที่ใช้รายวัน',cbm:'ตามเครื่อง',cbj:'ตาม Model',cdone:'ใช้แล้ว',
 csum:(n,N)=>`แสดง <b>${n}</b> จาก ${N} การจอง`,cunit:{cd:'เครื่อง-วัน',hr:'ชั่วโมง'},inuse:'เครื่องที่ใช้',hrsd:'ชั่วโมงที่จอง',cmax:(n,m)=>m==='cd'?`สูงสุด ${n} เครื่อง/วัน`:`สูงสุด ${n} ชม./วัน`,utl:p=>`ใช้งาน ${p}%`,utd:'เครื่อง-วันที่จอง ÷ (จำนวนเครื่อง × จำนวนวันตั้งแต่ 22 พ.ค.)',
 cnotes:['ที่มา: Booking_export.csv · ไฟล์ ณ 18 ธ.ค. 2026','การจอง 22 พ.ค. – 25 ธ.ค. 2026 รวมที่จองล่วงหน้า (ลายเส้น)','แสดงเฉพาะการจองที่ยืนยันแล้วและรออนุมัติ · ตัดอีเมลออก'],
 flt:'ตัวกรอง',unitH:'นับเป็น',stH:'สถานะ',moH:'เดือน',coH:'บริษัท',caH:'ประเภทงาน',ppH:'รายบุคคล',sum:(n,N)=>`แสดง <b>${n}</b> จาก ${N} คำขอ`,kReq:'คำขอ',kPd:'คน-วัน',kPpl:'จำนวนคน',kVen:'บริษัท',kApr:'อัตราอนุมัติ',mReq:'คำขอ',mPd:'คน-วัน',sA:'อนุมัติ',sP:'รออนุมัติ',sR:'ไม่อนุมัติ',reset:'ล้างตัวกรอง',
@@ -416,7 +417,7 @@ $$('.rv').forEach(e=>io.observe(e));
 document.fonts?.ready.then(()=>{seg($('#sLang'),L);seg($('#sTheme'),TH);seg($('#sMet'),S.m);seg($('#sTab'),TAB);seg($('#cMet'),CS.m)});
 
 /* ================= Chamber booking ================= */
-const OM=['candela','althea','longA','longB','adapter'],MN={candela:'WiFi Candela',althea:'WiFi Althea',longA:'Longevity A',longB:'Longevity B',adapter:'Adapter'};
+const MS2={candela:'Candela',althea:'Althea',longA:'Long. A',longB:'Long. B',adapter:'Adapter'};const OM=['candela','althea','longA','longB','adapter'],MN={candela:'WiFi Candela',althea:'WiFi Althea',longA:'Longevity A',longB:'Longevity B',adapter:'Adapter'};
 const P0=di('2026-05-22');
 let CD=[],OV=[],OJ=[],TAB='site',CS={st:new Set(['S']),mc:new Set(),ve:new Set(),jb:new Set(),mo:new Set(),m:'cd'};
 const tmin=s=>{const[a,b]=s.split('T'),[y,mo,d]=a.split('-').map(Number),[h,mi]=b.split(':').map(Number);return(Date.UTC(y,mo-1,d,h,mi)-Y0)/6e4};
@@ -459,7 +460,7 @@ function crender(){
  vbar($('#cTr'),MS.map(m=>({k:m,l:tt.mo[m],p:Math.round(mp[m]),f:Math.round(mf[m]),tip:`${tt.mo[m]} 2026\n${fmt(mp[m]+mf[m])} ${u}${mf[m]?` · ${fmt(mf[m])} ${tt.sched.toLowerCase()}`:''}`})),CS.mo,m=>ctog(CS.mo,m));
  /* vendor × chamber matrix */
  const mxr=cfilt('ve mc'),cell={};let mxv=1;OV.forEach(v=>OM.forEach(m=>{const x=cval(mxr.filter(r=>r.v===v&&r.m===m));cell[v+'|'+m]=x;mxv=Math.max(mxv,x)}));
- let mh='<span></span>'+OM.map(m=>`<button class="h" data-mm="${m}" aria-pressed="${CS.mc.has(m)}">${esc(MN[m])}</button>`).join('');
+ let mh='<span></span>'+OM.map(m=>`<button class="h" data-mm="${m}" aria-pressed="${CS.mc.has(m)}" aria-label="${esc(MN[m])}"><span class="lf">${esc(MN[m])}</span><span class="ls">${esc(MS2[m])}</span></button>`).join('');
  OV.forEach(v=>{mh+=`<button class="r" data-mv="${esc(v)}" aria-pressed="${CS.ve.has(v)}">${esc(v)}</button>`;OM.forEach(m=>{const x=cell[v+'|'+m],f=x/mxv,sel=CS.ve.has(v)&&CS.mc.has(m),off=(CS.ve.size&&!CS.ve.has(v))||(CS.mc.size&&!CS.mc.has(m));
   mh+=`<button class="c${f>.5?' dk':''}${off?' off':''}" data-v="${esc(v)}" data-m="${m}" aria-pressed="${sel}" style="background:${x?`color-mix(in srgb,var(--ac) ${Math.round(10+90*f)}%,transparent)`:'var(--ln)'}" data-tip="${esc(v)} · ${esc(MN[m])}\n${fmt(x)} ${esc(u)}">${x?fmt(x):''}</button>`})});
  $('#cMx').innerHTML=mh;
